@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congratulations, You Did It Aphile! 🎓</title>
+  <meta name="description" content="A heartfelt matric celebration — music, confetti, memories, and pride." />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 12px;
+      animation: fadeIn 1.6s ease;
+    }
+
+    header p {
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      max-width: 680px;
+      line-height: 1.7;
+      animation: fadeIn 2.4s ease;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      background: #ffcc70;
+      color: #000;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(0,0,0,.25);
+    }
+
+    section {
+      padding: 72px 18px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .message {
+      text-align: center;
+    }
+
+    .message h2 {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 18px;
+    }
+
+    .timeline {
+      margin-top: 30px;
+      border-left: 3px solid #ffcc70;
+      padding-left: 20px;
+    }
+
+    .event {
+      margin-bottom: 24px;
+    }
+
+    .letter {
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(6px);
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px;
+      background: rgba(0,0,0,.3);
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MUSIC -->
+ <audio id="bgm" src="Assets/song.mp3" loop></audio>
+
+
+  <!-- CONFETTI -->
+  <canvas id="confetti"></canvas>
+
+  <header>
+    <div>
+      <h1>🎉 Congratulations, Aphile! 🎉</h1>
+      <p>You passed matric because you never gave up. Today we celebrate YOU.</p>
+
+      <button class="btn" onclick="playMusic()">▶ Play Music</button>
+      <br><br>
+      <button class="btn" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+        See Your Journey ✨
+      </button>
+    </div>
+  </header>
+
+  <section class="message">
+    <h2>You Did What Many Couldn't 💪</h2>
+    <p>Your strength, discipline and belief brought you here. Be proud.</p>
+  </section>
+
+  <section id="gallery">
+    <div class="gallery">
+      <img src="Assets/image1.jpg" alt="Aphile Photo 1">
+<img src="Assets/image2.jpg" alt="Aphile Photo 2">
+<img src="Assets/image4.jpg" alt="Aphile Photo 3">
+
+    </div>
+  </section>
+
+  <section>
+    <h2 style="text-align:center;">Your Journey ⏳</h2>
+    <div class="timeline">
+      <div class="event">📘 The Beginning – Dreams were born</div>
+      <div class="event">🌧️ Hard Days – You stayed strong</div>
+      <div class="event">🔥 Breakthrough – You believed</div>
+      <div class="event">🎓 Victory – Matric passed</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="letter">
+      <h3>💌 A Letter From the Heart</h3>
+      <p>
+        Never forget this moment. You proved that you are capable of more than you imagine.
+        May your future be bright, fearless, and full of success.
+      </p>
+      <p>I am so proud of you. Always.</p>
+    </div>
+  </section>
+
+  <footer>
+    programmed by Happy Thabo Modikoe ❤️ just for you
+  </footer>
+
+  <script>
+    function playMusic() {
+      document.getElementById("bgm").play();
+    }
+
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confetti = Array.from({ length: 120 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 6 + 4,
+      s: Math.random() * 3 + 2
+    }));
+
+    function draw() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      confetti.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "hsl(" + Math.random() * 360 + ",90%,70%)";
+        ctx.fill();
+        p.y += p.s;
+        if (p.y > canvas.height) p.y = 0;
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+
+</body>
+</html>
